@@ -1,0 +1,53 @@
+# Program 4 demo variables for stage 'prod-04' (generated: tools/gen_program4_vars.py).
+# Values are quoted: Azure DevOps variables are strings, and bare true/on/off are YAML booleans.
+variables:
+- name: ApiBaseUrl
+  value: 'https://api.prod-04.demo-sovereign.example'
+- name: FrontEndUrl
+  value: 'https://app.prod-04.demo-sovereign.example'
+- name: CdnHost
+  value: 'cdn.prod-04.demo-sovereign.example'
+- name: LogLevel
+  value: 'Warning'
+- name: ReplicaCount
+  value: '6'
+- name: MinReplicas
+  value: '4'
+- name: MaxReplicas
+  value: '8'
+- name: CpuLimitMilli
+  value: '1000'
+- name: MemoryLimitMi
+  value: '2048'
+- name: HealthCheckPath
+  value: '/health'
+- name: TimeoutSeconds
+  value: '59'
+- name: RetryCount
+  value: '4'
+- name: CacheTtlSeconds
+  value: '60'
+- name: FeatureNewCheckout
+  value: 'false'
+- name: FeatureDarkMode
+  value: 'true'
+- name: FeatureBetaReports
+  value: 'false'
+- name: AzureRegion
+  value: 'sovereign-region-01'
+- name: ServiceConnection
+  value: 'sc-demo-sovereign'
+- name: KeyVaultName
+  value: 'kv-demo-prod-04'
+- name: SqlServerName
+  value: 'sql-demo-prod-04'
+- name: StorageAccount
+  value: 'stdemoprod04554'
+- name: AppInsightsName
+  value: 'appi-demo-prod-04'
+- name: MaintenanceWindowUtc
+  value: 'Sat 23:00'
+- name: DbPassword
+  value: '$(DbPassword)'
+- name: ApiKey
+  value: '$(ApiKey)'

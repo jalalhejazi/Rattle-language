@@ -1,0 +1,4 @@
+# compiled validator and test binaries
+vv
+t
+*.o

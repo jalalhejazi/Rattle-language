@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" width="1200" height="770" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" fill="#1a1817" role="img" aria-label="An AI agent prepares a multi-region release with 25 variables per stage. Before queueing, it runs a validator: a Rust-dialect parser checks the strings, and Rattle functions with proved contracts decide on scaling and production hygiene. Exit code 0 queues the release, exit code 1 stops it. Rattle carries the proof from a human-reviewed contract down to the x86 bytes of the validator.">
+<title>Rattle in Agentic DevOps validation: the pipeline, the gate and the proof</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1817"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d7680"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#990f3d"/></marker></defs>
+<rect width="1200" height="770" fill="#ffffff"/>
+<text x="30" y="38" font-size="20" font-weight="800">Rattle in Agentic DevOps validation: the pipeline, the gate and the proof</text>
+<rect x="0" y="58" width="1200" height="222" fill="#f7f2f0"/>
+<text x="30" y="84" font-size="15" font-weight="800">1   The pipeline the agent wants to queue</text>
+<rect x="30" y="150" width="100" height="50" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="80" y="180" font-size="14" font-weight="800" text-anchor="middle">Build</text>
+<text x="80" y="222" font-size="11" text-anchor="middle" fill="#5b4f4a">build.yml</text>
+<text x="80" y="237" font-size="11" text-anchor="middle" fill="#5b4f4a">25 variables</text>
+<rect x="160" y="150" width="100" height="50" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="210" y="180" font-size="14" font-weight="800" text-anchor="middle">DEV</text>
+<text x="210" y="222" font-size="11" text-anchor="middle" fill="#5b4f4a">dev.yml</text>
+<text x="210" y="237" font-size="11" text-anchor="middle" fill="#5b4f4a">25 variables</text>
+<rect x="290" y="150" width="100" height="50" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="340" y="180" font-size="14" font-weight="800" text-anchor="middle">TEST</text>
+<text x="340" y="222" font-size="11" text-anchor="middle" fill="#5b4f4a">test.yml</text>
+<text x="340" y="237" font-size="11" text-anchor="middle" fill="#5b4f4a">25 variables</text>
+<rect x="420" y="150" width="100" height="50" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="2.5"/>
+<text x="470" y="180" font-size="14" font-weight="800" text-anchor="middle">STAGE</text>
+<text x="470" y="222" font-size="11" text-anchor="middle" fill="#5b4f4a">stage.yml</text>
+<text x="470" y="237" font-size="11" text-anchor="middle" fill="#5b4f4a">25 variables</text>
+<path d="M132 175H158" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M262 175H288" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M392 175H418" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520 175H600" fill="none" stroke="#1a1817" stroke-width="1.6"/>
+<path d="M600 108V250" stroke="#1a1817" stroke-width="1.6" fill="none"/>
+<path d="M600 108H636" stroke="#1a1817" stroke-width="1.6"/>
+<polygon points="650,95 663,108 650,121 637,108" fill="#990f3d"/>
+<path d="M663 108H696" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="700" y="89" width="150" height="38" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="714" y="113" font-size="13" font-weight="800">PROD-01</text>
+<text x="838" y="113" font-size="11" text-anchor="end" fill="#5b4f4a">25 vars</text>
+<path d="M600 155H636" stroke="#1a1817" stroke-width="1.6"/>
+<polygon points="650,142 663,155 650,168 637,155" fill="#990f3d"/>
+<path d="M663 155H696" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="700" y="136" width="150" height="38" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="714" y="160" font-size="13" font-weight="800">PROD-02</text>
+<text x="838" y="160" font-size="11" text-anchor="end" fill="#5b4f4a">25 vars</text>
+<path d="M600 202H636" stroke="#1a1817" stroke-width="1.6"/>
+<polygon points="650,189 663,202 650,215 637,202" fill="#990f3d"/>
+<path d="M663 202H696" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="700" y="183" width="150" height="38" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="714" y="207" font-size="13" font-weight="800">PROD-03</text>
+<text x="838" y="207" font-size="11" text-anchor="end" fill="#5b4f4a">25 vars</text>
+<path d="M600 249H636" stroke="#1a1817" stroke-width="1.6"/>
+<polygon points="650,236 663,249 650,262 637,249" fill="#990f3d"/>
+<path d="M663 249H696" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="700" y="230" width="150" height="38" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="714" y="254" font-size="13" font-weight="800">PROD-04</text>
+<text x="838" y="254" font-size="11" text-anchor="end" fill="#5b4f4a">25 vars</text>
+<text x="650" y="96" font-size="12" font-weight="700" text-anchor="middle" fill="#990f3d">approval</text>
+<text x="880" y="112" font-size="13">Human approval on every production</text>
+<text x="880" y="129" font-size="13">environment (an Azure DevOps check).</text>
+<text x="880" y="160" font-size="13">Each stage loads its own variable</text>
+<text x="880" y="177" font-size="13">template: 8 × 25 = 200 values.</text>
+<text x="30" y="316" font-size="15" font-weight="800">2   The gate: the agent runs the validator before it queues the release</text>
+<rect x="30" y="336" width="200" height="104" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="130" y="362" font-size="13" font-weight="800" text-anchor="middle">8 variable templates</text>
+<text x="130" y="384" font-size="12" text-anchor="middle">8 × 25 = 200 values</text>
+<text x="130" y="404" font-size="11" text-anchor="middle" fill="#5b4f4a">the same files the</text>
+<text x="130" y="420" font-size="11" text-anchor="middle" fill="#5b4f4a">pipeline loads</text>
+<rect x="280" y="336" width="240" height="104" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="400" y="360" font-size="13" font-weight="800" text-anchor="middle">validate_vars.rs</text>
+<text x="400" y="378" font-size="12" text-anchor="middle" fill="#5b4f4a">Rust dialect: parses the YAML</text>
+<text x="296" y="400" font-size="12">V1  same 25 names everywhere</text>
+<text x="296" y="416" font-size="12">V2  secrets only as $(refs)</text>
+<text x="296" y="432" font-size="12">V5  no environment bleed</text>
+<rect x="570" y="336" width="300" height="104" rx="8" fill="#fbf8f6" stroke="#0d7680" stroke-width="3"/>
+<text x="720" y="360" font-size="13" font-weight="800" text-anchor="middle" fill="#0d7680">Rattle core: src/variables.rt</text>
+<text x="720" y="378" font-size="12" text-anchor="middle" fill="#0d7680">contracts, proved for every input</text>
+<text x="588" y="400" font-size="12" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">check_scaling        →  V3</text>
+<text x="588" y="416" font-size="12" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">peak_cpu             →  V3</text>
+<text x="588" y="432" font-size="12" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">check_prod_hygiene   →  V4</text>
+<path d="M232 388H278" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="255" y="380" font-size="11" text-anchor="middle" fill="#5b4f4a">reads</text>
+<path d="M522 388H568" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="545" y="380" font-size="11" text-anchor="middle" fill="#5b4f4a">calls</text>
+<rect x="920" y="336" width="250" height="46" rx="8" fill="#fbf8f6" stroke="#0d7680" stroke-width="2"/>
+<text x="1045" y="364" font-size="13" font-weight="800" text-anchor="middle" fill="#0d7680">exit 0  →  queue the release</text>
+<rect x="920" y="394" width="250" height="46" rx="8" fill="#fbf8f6" stroke="#990f3d" stroke-width="2"/>
+<text x="1045" y="422" font-size="13" font-weight="800" text-anchor="middle" fill="#990f3d">exit 1  →  stop; the agent fixes it</text>
+<path d="M872 388H896 V359H918" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M896 388V417H918" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="884" y="330" font-size="11" text-anchor="middle" fill="#5b4f4a">verdict</text>
+<path d="M1150 334V262" fill="none" stroke="#0d7680" stroke-width="1.6" marker-end="url(#at)"/>
+<text x="1140" y="300" font-size="11" font-weight="700" text-anchor="end" fill="#0d7680">queues the pipeline</text>
+<rect x="0" y="462" width="1200" height="308" fill="#f7f2f0"/>
+<text x="30" y="490" font-size="15" font-weight="800">3   Why the verdict can be trusted: Rattle's chain from contract to machine code</text>
+<rect x="30" y="508" width="212" height="74" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="136" y="532" font-size="14" font-weight="800" text-anchor="middle">Contract</text>
+<text x="136" y="551" font-size="12" text-anchor="middle">6 ensures lines</text>
+<text x="136" y="568" font-size="12" text-anchor="middle" fill="#5b4f4a">a human reviews</text>
+<rect x="262" y="508" width="212" height="74" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="368" y="532" font-size="14" font-weight="800" text-anchor="middle">Body + proof</text>
+<text x="368" y="551" font-size="12" text-anchor="middle">the agent writes both</text>
+<text x="368" y="568" font-size="12" text-anchor="middle" fill="#5b4f4a">grind_qf · prove!</text>
+<rect x="494" y="508" width="212" height="74" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="600" y="532" font-size="14" font-weight="800" text-anchor="middle">AnTT</text>
+<text x="600" y="551" font-size="12" text-anchor="middle">checks every proof</text>
+<text x="600" y="568" font-size="12" text-anchor="middle" fill="#5b4f4a">(itself unverified)</text>
+<rect x="726" y="508" width="212" height="74" rx="8" fill="#fbf8f6" stroke="#1a1817" stroke-width="1.5"/>
+<text x="832" y="532" font-size="14" font-weight="800" text-anchor="middle">Backend</text>
+<text x="832" y="551" font-size="12" text-anchor="middle">proves compiling</text>
+<text x="832" y="568" font-size="12" text-anchor="middle" fill="#5b4f4a">preserves the meaning</text>
+<rect x="958" y="508" width="212" height="74" rx="8" fill="#fbf8f6" stroke="#0d7680" stroke-width="2.5"/>
+<text x="1064" y="532" font-size="14" font-weight="800" text-anchor="middle" fill="#0d7680">x86-64 bytes</text>
+<text x="1064" y="551" font-size="12" text-anchor="middle">the validator binary</text>
+<text x="1064" y="568" font-size="12" text-anchor="middle" fill="#0d7680">that gates the release</text>
+<path d="M244 545H260" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M476 545H492" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M708 545H724" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M940 545H956" fill="none" stroke="#1a1817" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="604" width="560" height="146" rx="8" fill="#ffffff" stroke="#1a1817" stroke-width="1.5"/>
+<text x="46" y="630" font-size="12" font-weight="700" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">pub fn check_scaling(min: u8, max: u8, replicas: u8) -&gt; u8</text>
+<text x="46" y="648" font-size="12" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">    ensures { result ≡ 0 → 1 ≤ min }</text>
+<text x="46" y="666" font-size="12" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">    ensures { result ≡ 0 → min ≤ max }</text>
+<text x="46" y="684" font-size="12" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">    ensures { result ≡ 0 → max ≤ 20 }</text>
+<text x="46" y="702" font-size="12" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">    ensures { result ≡ 0 → min ≤ replicas }</text>
+<text x="46" y="720" font-size="12" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">    ensures { result ≡ 0 → replicas ≤ max }</text>
+<text x="46" y="738" font-size="12" fill="#5b4f4a" font-family="DejaVu Sans Mono, Menlo, monospace" xml:space="preserve">{ … }   // body and proof: written by the agent</text>
+<text x="620" y="624" font-size="13" font-weight="800">Trusted, not proved</text>
+<text x="636" y="646" font-size="12">•  the front end: source → MIR</text>
+<text x="636" y="665" font-size="12">•  AnTT, the proof checker</text>
+<text x="636" y="684" font-size="12">•  the x86 model: tested, not proved</text>
+<text x="636" y="703" font-size="12">•  the processor and the kernel</text>
+<text x="636" y="740" font-size="11" fill="#5b4f4a" font-style="italic">as listed in Rattle’s own README</text>
+<text x="930" y="624" font-size="13" font-weight="800">In this repo today</text>
+<text x="946" y="646" font-size="12">•  Rust half: compiled and</text>
+<text x="962" y="662" font-size="12">run in Docker (15/15 tests)</text>
+<text x="946" y="684" font-size="12">•  Rattle half: not compiled</text>
+<text x="962" y="700" font-size="12">yet: needs a 32 GiB machine</text>
+<text x="946" y="722" font-size="12">•  Pipeline: valid YAML, never</text>
+<text x="962" y="738" font-size="12">run in Azure DevOps</text>
+</svg>

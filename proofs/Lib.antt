@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+-- Default tactic for this crate's proofs, as in Rattle's GUIDE.md.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic

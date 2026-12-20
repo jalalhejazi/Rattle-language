@@ -1,0 +1,53 @@
+# Program 4 demo variables for stage 'dev' (generated: tools/gen_program4_vars.py).
+# Values are quoted: Azure DevOps variables are strings, and bare true/on/off are YAML booleans.
+variables:
+- name: ApiBaseUrl
+  value: 'https://api.dev.demo.example'
+- name: FrontEndUrl
+  value: 'https://app.dev.demo.example'
+- name: CdnHost
+  value: 'cdn.dev.demo.example'
+- name: LogLevel
+  value: 'Information'
+- name: ReplicaCount
+  value: '3'
+- name: MinReplicas
+  value: '1'
+- name: MaxReplicas
+  value: '7'
+- name: CpuLimitMilli
+  value: '500'
+- name: MemoryLimitMi
+  value: '512'
+- name: HealthCheckPath
+  value: '/healthz'
+- name: TimeoutSeconds
+  value: '23'
+- name: RetryCount
+  value: '1'
+- name: CacheTtlSeconds
+  value: '900'
+- name: FeatureNewCheckout
+  value: 'false'
+- name: FeatureDarkMode
+  value: 'true'
+- name: FeatureBetaReports
+  value: 'true'
+- name: AzureRegion
+  value: 'region-01'
+- name: ServiceConnection
+  value: 'sc-demo-global'
+- name: KeyVaultName
+  value: 'kv-demo-dev'
+- name: SqlServerName
+  value: 'sql-demo-dev'
+- name: StorageAccount
+  value: 'stdemodev417'
+- name: AppInsightsName
+  value: 'appi-demo-dev'
+- name: MaintenanceWindowUtc
+  value: 'Sat 23:00'
+- name: DbPassword
+  value: '$(DbPassword)'
+- name: ApiKey
+  value: '$(ApiKey)'

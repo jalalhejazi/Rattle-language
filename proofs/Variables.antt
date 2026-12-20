@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Variables ⦃this_target : ThisTarget⦄ where
+
+-- GUESS: module path, as in proofs/Lib.antt.
+use Rattle.agentic_devops.crate.needs as needs
+
+-- Exercise 1: check_scaling. Four branches; in the last, the three failed
+-- conditions give exactly the five ensures lines.
+pub check_scaling {𝓁} : needs.check_scaling-needs {𝓁}
+check_scaling = ?
+
+-- Exercise 2: peak_cpu. The only obligation is arithmetic: 20 × 4000 ≤ 80000.
+-- grind_qf should close it from the two requires lines.
+pub peak_cpu {𝓁} : needs.peak_cpu-needs {𝓁}
+peak_cpu = ?
+
+-- Exercise 3: check_prod_hygiene. Two ifs, three branches; same idea as exercise 1.
+pub check_prod_hygiene {𝓁} : needs.check_prod_hygiene-needs {𝓁}
+check_prod_hygiene = ?

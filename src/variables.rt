@@ -1,0 +1,62 @@
+/// Program 4: the stage-variable guardrails that fit in bounded integers and booleans.
+///
+/// V3 scaling: 1 ≤ MinReplicas ≤ ReplicaCount ≤ MaxReplicas ≤ 20
+/// V4 prod hygiene: no Debug logging and no beta features in production
+/// Plus a capacity figure whose multiplication must be proved in range.
+///
+/// V1 (same 25 names everywhere), V2 (secrets are references) and V5 (no environment
+/// bleed) are string checks. They stay in the Rust dialect: parsing text is the
+/// low-risk half.
+/// GUESS: `→` for implication, `≡ true`/`≡ false` on bool, `as u32` casts inside prove!.
+
+/// V3 verdict: 0 = ok, 1 = MinReplicas below 1, 2 = MaxReplicas below min or above 20,
+/// 3 = ReplicaCount outside [min, max].
+#[total]
+#[never_panics]
+pub fn check_scaling(min: u8, max: u8, replicas: u8) -> u8
+    ensures { result ≤ 3 }
+    ensures { result ≡ 0 → 1 ≤ min }
+    ensures { result ≡ 0 → min ≤ max }
+    ensures { result ≡ 0 → max ≤ 20 }
+    ensures { result ≡ 0 → min ≤ replicas }
+    ensures { result ≡ 0 → replicas ≤ max }
+{
+    if min < 1 {
+        1
+    } else if max < min || max > 20 {
+        2
+    } else if replicas < min || replicas > max {
+        3
+    } else {
+        0
+    }
+}
+
+/// Peak CPU in millicores when every replica runs at its limit.
+/// The requires lines come from V3 and the CpuLimitMilli range; with them the
+/// product is at most 20 × 4000 = 80 000.
+#[total]
+pub fn peak_cpu(max: u8, cpu_milli: u16) -> u32
+    requires { max ≤ 20 }
+    requires { cpu_milli ≤ 4000 }
+    ensures  { result ≤ 80000 }
+{
+    prove! { (max as u32) * (cpu_milli as u32) ≤ 80000 };
+    (max as u32) * (cpu_milli as u32)
+}
+
+/// V4 verdict: 0 = ok, 1 = Debug logging in prod, 2 = beta feature on in prod.
+#[total]
+pub fn check_prod_hygiene(is_prod: bool, log_debug: bool, beta_on: bool) -> u8
+    ensures { result ≤ 2 }
+    ensures { result ≡ 0 → is_prod ≡ true → log_debug ≡ false }
+    ensures { result ≡ 0 → is_prod ≡ true → beta_on ≡ false }
+{
+    if is_prod && log_debug {
+        1
+    } else if is_prod && beta_on {
+        2
+    } else {
+        0
+    }
+}

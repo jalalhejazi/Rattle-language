@@ -1,0 +1,38 @@
+# Program 4: one deployment stage, as in deploy-stage.yml, plus its own
+# variable template with the stage's 25 variables.
+parameters:
+- name: stageName
+  type: string
+- name: dependsOn
+  type: string
+- name: environment          # approvals are configured on this Environment
+  type: string
+- name: varsFile             # repo-root path, e.g. /pipelines/program4/vars/prod-01.yml
+  type: string
+- name: deployFrontEnd
+  type: boolean
+- name: deployBackEnd
+  type: boolean
+
+stages:
+- stage: ${{ parameters.stageName }}
+  dependsOn: ${{ parameters.dependsOn }}
+  variables:
+  - template: ${{ parameters.varsFile }}
+  jobs:
+  - ${{ if eq(parameters.deployFrontEnd, true) }}:
+    - deployment: FrontEnd
+      environment: ${{ parameters.environment }}
+      strategy:
+        runOnce:
+          deploy:
+            steps:
+            - script: echo "FrontEnd → $(FrontEndUrl) via $(ServiceConnection), $(ReplicaCount) replicas"
+  - ${{ if eq(parameters.deployBackEnd, true) }}:
+    - deployment: BackEnd
+      environment: ${{ parameters.environment }}
+      strategy:
+        runOnce:
+          deploy:
+            steps:
+            - script: echo "BackEnd → $(ApiBaseUrl) via $(ServiceConnection), log level $(LogLevel)"
